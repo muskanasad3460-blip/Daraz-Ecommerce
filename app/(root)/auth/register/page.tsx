@@ -28,6 +28,7 @@ import { FaRegEyeSlash } from "react-icons/fa";
 import { FaRegEye } from "react-icons/fa6";
 
 import { WEBSITE_LOGIN } from "@/routes/WebsiteRoute";
+import showToast from "@/lib/showToast";
 
 export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
@@ -64,20 +65,30 @@ export default function RegisterPage() {
     try {
       setLoading(true);
 
-      const { data } = await axios.post("/api/auth/register", values);
+      const { data: registerResponse } = await axios.post(
+        "/api/auth/register",
+        values
+      );
 
-      if (!data.success) {
-        throw new Error(data.message);
+      if (!registerResponse.success) {
+        throw new Error(registerResponse.message);
       }
-
       form.reset();
-      alert(data.message);
+      showToast("success", registerResponse.message);
+
+      // if (!data.success) {
+      //   throw new Error(data.message);
+      // }
+
+      // form.reset();
+      // alert(data.message);
     } catch (error: any) {
-      const message =
-        error?.response?.data?.message ||
-        error.message ||
-        "Something went wrong";
-      alert(message);
+      showToast("error", error.message);
+      // const message =
+      //   error?.response?.data?.message ||
+      //   error.message ||
+      //   "Something went wrong";
+      // alert(message);
     } finally {
       setLoading(false);
     }

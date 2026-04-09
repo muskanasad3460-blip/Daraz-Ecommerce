@@ -6,6 +6,7 @@ import UserModel from "@/models/User.model";
 import { sendMail } from "@/lib/sendMail";
 import { emailVerificationLink } from "@/email/emailVerificationLink";
 import { catchError } from "@/lib/helperFunction";
+
 export async function POST(request: Request) {
   try {
     await connectDB();
@@ -60,8 +61,7 @@ export async function POST(request: Request) {
     // ✅ JWT secret
     const secret = new TextEncoder().encode(process.env.SECRET_KEY!);
 
-    // ❌ setIssuedAt spelling fix
-    const token = await new SignJWT({ userId: newRegistration._id })
+    const token = await new SignJWT({ userId: newRegistration._id.toString() })
       .setProtectedHeader({ alg: "HS256" })
       .setIssuedAt()
       .setExpirationTime("1h")

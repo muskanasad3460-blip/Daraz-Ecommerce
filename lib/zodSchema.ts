@@ -11,4 +11,9 @@ export const zSchema = z.object({
     .regex(/[A-Z]/, "Must include at least 1 uppercase letter")
     .regex(/[a-z]/, "Must include at least 1 lowercase letter")
     .regex(/[0-9]/, "Must include at least 1 number"),
+
+  otp: z
+    .string()
+    .length(6, "OTP must be exactly 6 digits")
+    .regex(/^\d+$/, "OTP must contain only numbers"),
 });
