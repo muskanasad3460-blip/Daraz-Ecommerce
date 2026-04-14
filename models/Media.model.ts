@@ -6,6 +6,7 @@ export interface IMedia extends Document {
   public_id: string;
   path: string;
   thumbnail_url: string;
+  secure_url: string;
   title?: string;
   deletedAt?: Date | null;
   createdAt: Date;
@@ -31,6 +32,11 @@ const mediaSchema: Schema<IMedia> = new Schema(
       trim: true,
     },
     thumbnail_url: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    secure_url: {
       type: String,
       required: true,
       trim: true,

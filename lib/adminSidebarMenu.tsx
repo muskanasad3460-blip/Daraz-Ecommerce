@@ -22,11 +22,11 @@ export const adminAppSidebarMenu = [
     submenu: [
       {
         title: "Add Category",
-        url: "#",
+        url: "ADMIN_CATEGORY_ADD",
       },
       {
         title: "All Category",
-        url: "#",
+        url: "ADMIN_CATEGORY_SHOW",
       },
     ],
   },

@@ -146,7 +146,7 @@ type UploadedFile = {
   thumbnail_url?: string;
 };
 
-export default function UploadMedia({ isMultiple = false }) {
+export default function UploadMedia({ isMultiple = false, queryClient }) {
   const handleOnError = (error: unknown) => {
     console.error("Upload Error:", error);
     showToast("error", "Upload failed");
@@ -178,6 +178,7 @@ export default function UploadMedia({ isMultiple = false }) {
       if (!data.success) {
         throw new Error(data.message);
       }
+      queryClient.invalidateQueries(["media-data"]);
 
       showToast("success", data.message);
     } catch (error: any) {
